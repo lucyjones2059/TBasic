@@ -1,0 +1,14 @@
+TABLE Customer
+    Name TEXT
+    Email TEXT
+    Balance MONEY
+END
+
+c = Customer.CREATE({Name: "Alice", Email: "alice@example.com", Balance: $1000.00})
+c.SAVE()
+LIST Customer
+
+c2 = Customer.GET(1)
+c2.Balance = $1500.00
+c2.SAVE()
+LIST Customer
